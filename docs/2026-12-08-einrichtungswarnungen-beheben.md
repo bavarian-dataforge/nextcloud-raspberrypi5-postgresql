@@ -321,3 +321,10 @@ App-Installationen, keine Abbrüche.
 - [ ] SMTP für Nextcloud-Mails einrichten (Passwort-/Freigabe-Mails schlagen fehl)
 - [ ] Desktop-Client nicht mit dem `admin`-Konto synchronisieren, sondern mit einem normalen Benutzer
 - [ ] TURN-Verbindung mit einem echten Anruf von außen testen
+
+## Nachtrag: Systemupdate am selben Abend
+
+`sudo apt update && sudo apt full-upgrade` → neuer Kernel `6.18.65+rpt-rpi-2712`, PHP 8.4.28,
+PostgreSQL 17.12. Nach `sudo reboot` liefen alle Dienste (`apache2`, `php8.4-fpm`, `postgresql`,
+`redis-server`, `docker`, `notify_push`) und beide Container (`healthy`) ohne Eingriff wieder.
+Ausführlich: [Tutorial, Kapitel 12](tutorial/12-system-updates.md).

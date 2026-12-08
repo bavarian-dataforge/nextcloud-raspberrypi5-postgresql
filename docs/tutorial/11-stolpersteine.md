@@ -74,7 +74,15 @@ Mehrmals kam nur der Befehl selbst zurück, ohne Ausgabe.
 **Lehre:** Immer ab der Eingabezeile bis zur **nächsten** Eingabezeile kopieren. Kommt gar keine neue
 Eingabezeile, läuft der Befehl noch oder wartet auf Eingabe.
 
-## 12. Hypothese aufgestellt, Hypothese widerlegt
+## 12. Pull Request versehentlich zurückgenommen
+
+Nach dem Zusammenführen der ersten Dokumentation auf GitHub wurde der Button **„Revert“** geklickt.
+Das erzeugt einen neuen Pull Request, der alle Änderungen wieder entfernt, und der wurde ebenfalls
+zusammengeführt. Folge: `main` war wieder leer, der nächste Pull Request hatte Merge-Konflikte.
+**Lehre:** Nach „Merge pull request“ → „Confirm merge“ darf **„Delete branch“** geklickt werden, **„Revert“ nicht**.
+Behoben wurde es, indem `main` in den Branch gemergt und die Dateien des Branches behalten wurden.
+
+## 13. Hypothese aufgestellt, Hypothese widerlegt
 
 „Die Locked-Fehler kommen vom Datenbank-Locking vor Redis“ war plausibel, aber falsch. Die Zählung
 pro Tag zeigte das sofort.

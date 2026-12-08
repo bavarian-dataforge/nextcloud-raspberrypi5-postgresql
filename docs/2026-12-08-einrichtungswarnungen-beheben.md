@@ -40,7 +40,7 @@ Unter *Verwaltungseinstellungen → Übersicht → Sicherheits- & Einrichtungswa
 | HTTP-Header (HSTS) | ✅ behoben | Header war gesetzt, aber `overwrite.cli.url` zeigte auf `http://localhost` |
 | Whiteboard Echtzeit | ✅ behoben | WebSocket-Server als Docker-Container + Apache-Reverse-Proxy |
 | Hochleistungs-Backend | ✅ behoben | `aio-talk`-Container (Signaling, Janus, NATS, coturn) + Reverse-Proxy + TURN-Portfreigabe |
-| Client-Push | ⏳ offen | optional, Redis ist vorhanden |
+| Client-Push | ✅ behoben | `notify_push` als systemd-Dienst + Reverse-Proxy, `/etc/hosts` + `trusted_proxies` |
 | AppAPI | ➖ ignoriert | nur nötig für ExApps |
 
 ---
@@ -273,12 +273,50 @@ TCP die Ausweichlösung.
 
 Prüfung: *Verwaltungseinstellungen → Talk* – grüner Haken beim Hochleistungs-Backend, TURN-Test-Button.
 
+## 7. Client-Push (`notify_push`)
+
+Dateien: [`systemd/notify_push.service`](../systemd/notify_push.service)
+
+```bash
+occ app:install notify_push
+# Unit nach /etc/systemd/system/notify_push.service kopieren, dann:
+sudo systemctl daemon-reload && sudo systemctl enable --now notify_push
+sudo ss -ltnp | grep 7867     # 127.0.0.1:7867
+```
+
+Apache (nach der Signaling-Zeile):
+
+```apache
+ProxyPass /push/ http://127.0.0.1:7867/ upgrade=websocket
+ProxyPassReverse /push/ http://127.0.0.1:7867/
+```
+
+Der erste `occ notify_push:setup https://cloud.example.org/push` scheiterte am Test *„trusted proxy“*:
+Der Push-Dienst erreichte Nextcloud über die öffentliche IP (NAT-Loopback der FRITZ!Box).
+Lösung ohne dynamische IP in der Konfiguration:
+
+```bash
+echo -e "127.0.0.1\tcloud.example.org\n::1\tcloud.example.org" | sudo tee -a /etc/hosts
+occ config:system:set trusted_proxies 0 --value="127.0.0.1"
+occ config:system:set trusted_proxies 1 --value="::1"
+occ notify_push:setup https://cloud.example.org/push     # alle Tests ✓
+```
+
+Nach Updates der App: `sudo systemctl restart notify_push`.
+
+## 8. PHP-Speicherlimit – kein Handlungsbedarf
+
+PHP läuft über PHP-FPM. In `/etc/php/8.4/fpm/php.ini` steht `memory_limit = 2048M`, effektiv gilt
+aber `512M` aus Nextclouds `.user.ini` (empfohlener Wert). Die 128M-Fehler im Log stammen vom 02.11.,
+also vor dem letzten FPM-Neustart. Die übrigen Einträge sind nur Hinweise auf hohen Verbrauch bei
+App-Installationen, keine Abbrüche.
+
 ---
 
 ## Offene Punkte
 
-- [ ] PHP `memory_limit` von 128 MB auf 512 MB erhöhen (Protokoll: „Allowed memory size … exhausted“)
-- [ ] Client-Push (`notify_push`) einrichten – Redis ist bereits vorhanden
+- [x] ~~PHP `memory_limit` erhöhen~~ – effektiv bereits 512M (siehe Abschnitt 8)
+- [x] ~~Client-Push einrichten~~ – erledigt (siehe Abschnitt 7)
 - [ ] Ausstehende Systemupdates installieren (`sudo apt full-upgrade`)
 - [ ] SMTP für Nextcloud-Mails einrichten (Passwort-/Freigabe-Mails schlagen fehl)
 - [ ] Desktop-Client nicht mit dem `admin`-Konto synchronisieren, sondern mit einem normalen Benutzer

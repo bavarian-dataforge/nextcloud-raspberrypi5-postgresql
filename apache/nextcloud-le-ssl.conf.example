@@ -8,6 +8,8 @@
     DocumentRoot /mnt/raid1/nextcloud/app
     ProxyPass /whiteboard/ http://127.0.0.1:3002/ upgrade=websocket
     ProxyPass /standalone-signaling/ http://127.0.0.1:8081/ upgrade=websocket
+    ProxyPass /push/ http://127.0.0.1:7867/ upgrade=websocket
+    ProxyPassReverse /push/ http://127.0.0.1:7867/
 
     <Directory /mnt/raid1/nextcloud/app>
         Require all granted

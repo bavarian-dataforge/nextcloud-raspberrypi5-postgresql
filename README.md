@@ -12,12 +12,15 @@ Self-hosted Nextcloud auf einem Raspberry Pi 5 – Dokumentation, Konfigurations
 | Datenbank | PostgreSQL |
 | Caching / Locking | APCu (lokal), Redis über Unix-Socket (Locking + verteilt) |
 | Zusatzdienste (Docker) | Whiteboard-Echtzeitserver, Talk-Hochleistungs-Backend (`aio-talk`) |
+| Zusatzdienste (systemd) | Client-Push (`notify_push`) |
 
 ## Inhalt
 
 | Pfad | Beschreibung |
 |---|---|
-| [`docs/2026-12-08-einrichtungswarnungen-beheben.md`](docs/2026-12-08-einrichtungswarnungen-beheben.md) | Einrichtungswarnungen analysiert und behoben, Whiteboard und Talk-HPB eingerichtet |
+| [`docs/tutorial/`](docs/tutorial/README.md) | **Ausführliches Tutorial**: jeder Befehl mit allen Parametern erklärt, inkl. Stolpersteine |
+| [`docs/2026-12-08-einrichtungswarnungen-beheben.md`](docs/2026-12-08-einrichtungswarnungen-beheben.md) | Kompakte Referenz: Einrichtungswarnungen behoben, Whiteboard, Talk-HPB und Client-Push eingerichtet |
+| [`systemd/notify_push.service`](systemd/notify_push.service) | systemd-Unit für den Client-Push-Dienst |
 | [`docker/whiteboard/`](docker/whiteboard/) | Compose-Datei und `.env`-Vorlage für den Whiteboard-WebSocket-Server |
 | [`docker/talk-hpb/`](docker/talk-hpb/) | Compose-Datei und `.env`-Vorlage für das Talk-Hochleistungs-Backend |
 | [`apache/nextcloud-le-ssl.conf.example`](apache/nextcloud-le-ssl.conf.example) | HTTPS-VirtualHost mit Reverse-Proxy und HSTS |

@@ -41,6 +41,7 @@ In allen Beispielen steht `cloud.example.org` für die eigene Domain und `203.0.
 | 9 | [Client-Push](09-client-push.md) | systemd-Dienst, trusted proxies, `/etc/hosts` |
 | 10 | [PHP-Speicherlimit](10-php-speicherlimit.md) | Warum `php.ini` nicht das letzte Wort hat |
 | 11 | [Stolpersteine](11-stolpersteine.md) | Alles, was schiefging, und was man daraus lernt |
+| 12 | [Systemupdates](12-system-updates.md) | `upgrade` vs. `full-upgrade`, Neustart, Kontrolle aller Dienste |
 
 ## Vorgehensweise
 

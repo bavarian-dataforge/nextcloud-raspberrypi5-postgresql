@@ -1,0 +1,24 @@
+# Nextcloud Talk – Hochleistungs-Backend (Signaling, Janus, NATS, coturn)
+# Fertiger Container aus Nextcloud All-in-One, standalone betrieben
+# Ablageort auf dem Pi: /opt/talk-hpb/compose.yaml
+# Geheimnisse liegen in /opt/talk-hpb/.env (chmod 600), siehe .env.example
+services:
+  talk-hpb:
+    image: ghcr.io/nextcloud-releases/aio-talk:latest
+    container_name: nextcloud-talk-hpb
+    init: true
+    restart: unless-stopped
+    ports:
+      # Signaling-Server: nur lokal, von außen über Apache /standalone-signaling/
+      - "127.0.0.1:8081:8081"
+      # TURN-Server: muss von außen erreichbar sein (Portfreigabe im Router)
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+    environment:
+      NC_DOMAIN: cloud.example.org
+      TALK_HOST: cloud.example.org
+      TALK_PORT: "3478"
+      TURN_SECRET: ${TURN_SECRET}
+      SIGNALING_SECRET: ${SIGNALING_SECRET}
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      TZ: Europe/Berlin

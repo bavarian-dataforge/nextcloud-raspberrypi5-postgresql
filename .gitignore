@@ -1,0 +1,4 @@
+# Echte Geheimnisse niemals committen – nur .env.example
+.env
+*.env
+!.env.example

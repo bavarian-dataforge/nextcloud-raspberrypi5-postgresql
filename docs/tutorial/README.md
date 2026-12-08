@@ -42,6 +42,7 @@ In allen Beispielen steht `cloud.example.org` für die eigene Domain und `203.0.
 | 10 | [PHP-Speicherlimit](10-php-speicherlimit.md) | Warum `php.ini` nicht das letzte Wort hat |
 | 11 | [Stolpersteine](11-stolpersteine.md) | Alles, was schiefging, und was man daraus lernt |
 | 12 | [Systemupdates](12-system-updates.md) | `upgrade` vs. `full-upgrade`, Neustart, Kontrolle aller Dienste |
+| 13 | [Desktop entfernen](13-desktop-entfernen.md) | Auto-Login abschalten, 583 Pakete sicher entfernen mit dreifacher Prüfung |
 
 ## Vorgehensweise
 

@@ -82,7 +82,19 @@ zusammengeführt. Folge: `main` war wieder leer, der nächste Pull Request hatte
 **Lehre:** Nach „Merge pull request“ → „Confirm merge“ darf **„Delete branch“** geklickt werden, **„Revert“ nicht**.
 Behoben wurde es, indem `main` in den Branch gemergt und die Dateien des Branches behalten wurden.
 
-## 13. Hypothese aufgestellt, Hypothese widerlegt
+## 13. `Remv` vs. `Purg` in der apt-Simulation
+
+Bei der Simulation `apt purge -s …` wurde mit `grep -c '^Remv'` gezählt: Ergebnis **0**. In
+Wirklichkeit standen über 600 Pakete auf der Liste, denn bei `purge` beginnen die Zeilen mit **`Purg`**.
+**Lehre:** `grep -E '^(Purg|Remv)'`. Und eine überraschende **0** ist kein gutes Zeichen, sondern ein Grund zum Nachsehen.
+
+## 14. `sudo`-Passwort verschwindet in der Ausgabe
+
+Nach einem Neustart fehlte bei einer Befehlskette die Docker-Tabelle. `sudo` wartete auf das Passwort,
+und die Abfrage ging zwischen den anderen Ausgaben unter.
+**Lehre:** Fehlt das Ergebnis des letzten Befehls einer Kette, auf `[sudo] password for …` achten.
+
+## 15. Hypothese aufgestellt, Hypothese widerlegt
 
 „Die Locked-Fehler kommen vom Datenbank-Locking vor Redis“ war plausibel, aber falsch. Die Zählung
 pro Tag zeigte das sofort.

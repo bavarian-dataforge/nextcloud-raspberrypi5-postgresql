@@ -1,0 +1,19 @@
+# Nextcloud Client-Push (notify_push) als systemd-Dienst
+# Ablageort: /etc/systemd/system/notify_push.service
+# Aktivieren: sudo systemctl daemon-reload && sudo systemctl enable --now notify_push
+# Nach Updates der App notify_push: sudo systemctl restart notify_push
+[Unit]
+Description=Push daemon for Nextcloud clients
+After=network-online.target redis-server.service php8.4-fpm.service postgresql.service
+Wants=network-online.target
+
+[Service]
+Environment=PORT=7867
+Environment=BIND=127.0.0.1
+ExecStart=/mnt/raid1/nextcloud/app/apps/notify_push/bin/aarch64/notify_push /mnt/raid1/nextcloud/app/config/config.php
+User=www-data
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
